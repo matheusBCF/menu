@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu - Barra Vertical Atravessando Palavra</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: black;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .menu {
+            background: black;
+            padding: 40px;
+        }
+
+        .menu ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .menu a {
+            text-decoration: none;
+            font-size: 40px;
+            font-weight: bold;
+            padding: 10px 20px;
+            display: inline-block;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Estilo padrão das letras - apenas contorno */
+        .menu a span {
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(77, 166, 255, 0.6);
+            text-stroke: 1px rgba(77, 166, 255, 0.6);
+            display: inline-block;
+            transition: color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Barra vertical */
+        .menu a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -5px;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(180deg, #00a6ff, #4da6ff, #00a6ff);
+            box-shadow: 0 0 20px #00a6ff, 0 0 5px #4da6ff;
+            transition: left 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 1;
+            pointer-events: none;
+            border-radius: 2px;
+        }
+
+        .menu a:hover::before {
+            left: calc(100% + 5px);
+        }
+
+        /* Cor quando ativada - azul vibrante preenchido */
+        .menu a:hover span {
+            color: #4da6ff;
+            -webkit-text-stroke: 1px #4da6ff;
+            text-stroke: 1px #4da6ff;
+        }
+
+        /* Cada letra muda de cor em sequência */
+        .menu a:hover span:nth-child(1) { transition-delay: 0.05s; }
+        .menu a:hover span:nth-child(2) { transition-delay: 0.13s; }
+        .menu a:hover span:nth-child(3) { transition-delay: 0.21s; }
+        .menu a:hover span:nth-child(4) { transition-delay: 0.29s; }
+        .menu a:hover span:nth-child(5) { transition-delay: 0.37s; }
+        .menu a:hover span:nth-child(6) { transition-delay: 0.45s; }
+        .menu a:hover span:nth-child(7) { transition-delay: 0.53s; }
+        .menu a:hover span:nth-child(8) { transition-delay: 0.61s; }
+    </style>
+</head>
+<body>
+    <div class="menu">
+        <ul>
+            <li>
+                <a href="#">
+                    <span>H</span><span>O</span><span>M</span><span>E</span>
+                </a>
+            </li>
+            <li>
+                <a href="#">
+                    <span>A</span><span>B</span><span>O</span><span>U</span><span>T</span>
+                </a>
+            </li>
+            <li>
+                <a href="#">
+                    <span>S</span><span>E</span><span>R</span><span>V</span><span>I</span><span>C</span><span>E</span><span>S</span>
+                </a>
+            </li>
+            <li>
+                <a href="#">
+                    <span>T</span><span>E</span><span>A</span><span>M</span>
+                </a>
+            </li>
+            <li>
+                <a href="#">
+                    <span>C</span><span>O</span><span>N</span><span>T</span><span>A</span><span>C</span><span>T</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+</body>
+</html>
